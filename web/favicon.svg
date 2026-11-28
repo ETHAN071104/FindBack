@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="55%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Low-Poly App Tile -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <polygon points="0,0 260,0 160,180 0,140" fill="#FFFFFF" opacity="0.55"/>
+  <polygon points="512,512 290,512 370,340 512,370" fill="#BFDBFE" opacity="0.5"/>
+  <polygon points="512,0 512,170 360,120 390,0" fill="#FEF3C7" opacity="0.55"/>
+
+  <!-- Centered Low-Poly 3D Golden Retriever Detective -->
+  <g transform="translate(56, 44) scale(4.0)">
+    <!-- Background low-poly halo -->
+    <polygon points="50,4 88,24 88,68 50,90 12,68 12,24" fill="#FFFFFF" opacity="0.72"/>
+    <!-- Coat & Collar -->
+    <polygon points="24,84 50,74 76,84 68,94 32,94" fill="#2563EB"/>
+    <polygon points="50,74 76,84 68,94 50,94" fill="#1D4ED8"/>
+    <polygon points="36,75 50,86 64,75 50,70" fill="#FDE68A"/>
+    <polygon points="50,77 45,84 50,90 55,84" fill="#F59E0B"/>
+    <!-- Floppy Golden Retriever Ears -->
+    <polygon points="26,38 14,56 22,70 31,56" fill="#D97706"/>
+    <polygon points="14,56 22,70 26,56" fill="#B45309"/>
+    <polygon points="74,38 86,56 78,70 69,56" fill="#B45309"/>
+    <polygon points="86,56 78,70 74,56" fill="#92400E"/>
+    <!-- Head Facets -->
+    <polygon points="28,34 50,24 72,34 74,58 50,76 26,58" fill="#FBBF24"/>
+    <polygon points="50,24 72,34 74,58 50,76" fill="#F59E0B"/>
+    <polygon points="28,34 50,24 50,48 26,58" fill="#FCD34D"/>
+    <!-- Cream Cheek & Muzzle -->
+    <polygon points="34,54 50,48 66,54 62,72 50,78 38,72" fill="#FEF3C7"/>
+    <polygon points="50,48 66,54 62,72 50,78" fill="#FDE68A"/>
+    <!-- Eyes -->
+    <polygon points="35,47 41,45 42,51 36,52" fill="#1E293B"/>
+    <polygon points="59,45 65,47 64,52 58,51" fill="#1E293B"/>
+    <polygon points="37,47 39,47 39,49 37,49" fill="#FFFFFF"/>
+    <polygon points="60,47 62,47 62,49 60,49" fill="#FFFFFF"/>
+    <!-- Nose & Happy Tongue -->
+    <polygon points="44,58 56,58 53,64 47,64" fill="#1E293B"/>
+    <polygon points="47,58 53,58 51,60 49,60" fill="#64748B"/>
+    <polygon points="46,68 54,68 52,75 48,75" fill="#FB7185"/>
+    <!-- Detective Deerstalker Hat -->
+    <polygon points="24,33 50,11 76,33 50,36" fill="#92400E"/>
+    <polygon points="50,11 76,33 50,36" fill="#78350F"/>
+    <polygon points="32,27 50,14 68,27 50,30" fill="#B45309"/>
+    <polygon points="46,11 54,11 50,6" fill="#F59E0B"/>
+    <polygon points="18,34 36,30 50,36 28,39" fill="#78350F"/>
+    <polygon points="82,34 64,30 50,36 72,39" fill="#451A03"/>
+    <!-- Detective Magnifying Glass -->
+    <polygon points="73,67 79,63 92,83 86,87" fill="#78350F"/>
+    <polygon points="76,65 79,63 92,83 89,85" fill="#92400E"/>
+    <polygon points="69,48 80,53 82,65 71,72 60,67 58,55" fill="#1D4ED8"/>
+    <polygon points="69,51 77,55 79,64 71,69 63,65 61,56" fill="url(#lens)"/>
+    <polygon points="64,55 70,52 72,56 66,60" fill="#FFFFFF" opacity="0.88"/>
+  </g>
+</svg>

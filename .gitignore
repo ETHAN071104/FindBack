@@ -1,0 +1,14 @@
+# Compiled bytecode
+out/
+*.class
+
+# Runtime data, secrets, and user uploads (auto-generated on startup)
+data/
+uploads/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
