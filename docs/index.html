@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4F8FF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="FindBack">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -31,8 +31,8 @@
   --fs-1:13px;--fs-2:15px;--fs-3:17px;--fs-4:22px;--fs-5:28px;--r-1:10px;--r-2:14px;--r-3:20px;
   color-scheme:light;
 }
-html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
-body{position:fixed;inset:0;width:100%;margin:0;color:var(--ink);font:400 var(--fs-2)/1.5 'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+html{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;margin:0;overflow:hidden;overscroll-behavior:none;color:var(--ink);font:400 var(--fs-2)/1.5 'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;
   background-color:var(--bg);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900' viewBox='0 0 1440 900'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F6FAFF'/%3E%3Cstop offset='52%25' stop-color='%23F3F7FF'/%3E%3Cstop offset='100%25' stop-color='%23FFF8F1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='url(%23g)'/%3E%3Cpolygon points='0,0 320,0 180,210' fill='%23E3EEFF' opacity='.85'/%3E%3Cpolygon points='320,0 640,90 180,210' fill='%23EDF4FF' opacity='.9'/%3E%3Cpolygon points='0,0 180,210 0,340' fill='%23D9EAFF' opacity='.65'/%3E%3Cpolygon points='1140,0 1440,0 1310,220' fill='%23FFEEDE' opacity='.85'/%3E%3Cpolygon points='1440,0 1440,320 1310,220' fill='%23FFE4CC' opacity='.55'/%3E%3Cpolygon points='960,0 1140,0 1310,220' fill='%23FFF5EB' opacity='.9'/%3E%3Cpolygon points='0,640 210,740 0,900' fill='%23DFF9F1' opacity='.85'/%3E%3Cpolygon points='210,740 460,900 0,900' fill='%23ECFCF7' opacity='.9'/%3E%3Cpolygon points='1240,680 1440,560 1440,900' fill='%23E4EEFF' opacity='.8'/%3E%3Cpolygon points='1020,900 1240,680 1440,900' fill='%23EEF4FF' opacity='.9'/%3E%3C/svg%3E");
   background-size:cover;background-position:center top}
@@ -50,10 +50,15 @@ p{margin:0}
 .small{font-size:var(--fs-1)}
 .ic{flex:none}
 
-/* header + nav (Mobile-First Gemini minimal chrome, locked top) */
-.topbar{flex:none;position:relative;z-index:25;background:rgba(244,248,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,230,246,.7);touch-action:none}
-.status-spacer{height:max(env(safe-area-inset-top,0px),26px)}
-@media (display-mode:standalone),(display-mode:fullscreen){.status-spacer{height:max(env(safe-area-inset-top,0px),14px)}}
+/* header + nav (Mobile-First Gemini minimal chrome, distinct browser vs standalone/fullscreen) */
+.topbar{flex:none;position:relative;z-index:25;background:#F4F8FF;border-bottom:1px solid rgba(220,230,246,.8);touch-action:none}
+.status-spacer{height:max(env(safe-area-inset-top,0px),18px)}
+html.is-standalone .topbar{background:#F4F8FF;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.is-standalone .status-spacer{height:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (display-mode:standalone),(display-mode:fullscreen){
+  .topbar{background:#F4F8FF;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .status-spacer{height:calc(env(safe-area-inset-top,0px) + 12px)}
+}
 .topbar-in{max-width:720px;margin:0 auto;padding:0 14px 10px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar-in.wide-bar{max-width:1120px}
 .top-left{display:flex;align-items:center;gap:10px}
@@ -460,6 +465,8 @@ details[open]>summary .ic{transform:rotate(180deg)}
 @keyframes float3d{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .ai-center h1{font-size:clamp(26px,6.5vw,32px);font-weight:700;letter-spacing:-.025em;line-height:1.22;margin:0;color:var(--ink);max-width:14ch}
 .ai-dock{flex:none;position:relative;z-index:15;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);touch-action:none}
+html.is-standalone .ai-dock{padding:8px 0 max(env(safe-area-inset-bottom,0px),12px)}
+@media (display-mode:standalone),(display-mode:fullscreen){.ai-dock{padding:8px 0 max(env(safe-area-inset-bottom,0px),12px)}}
 .suggest-list{display:grid;gap:2px;margin:0 4px 14px}
 .suggest-row{appearance:none;border:0;background:transparent;color:var(--ink);padding:10px 10px;border-radius:14px;font:inherit;font-size:var(--fs-2);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:14px;text-align:left;width:100%;transition:background-color .15s,color .15s}
 .suggest-row .ic{color:var(--muted)}
@@ -1665,28 +1672,28 @@ function pwaPromptHTML(){
   const ios = isIOS();
   const body = ios
     ? '<div class="pwa-steps">'+
-        '<div class="pwa-step"><span class="pwa-step-num">1</span><span>点按浏览器底部的 <strong>分享按钮</strong> <span class="pwa-inline-ic">'+ic('share',14)+'</span></span></div>'+
-        '<div class="pwa-step"><span class="pwa-step-num">2</span><span>选择 <strong>「添加到主屏幕 / Add to Home Screen」</strong></span></div>'+
-        '<div class="pwa-step"><span class="pwa-step-num">3</span><span>从手机桌面点击 <strong>FindBack</strong> 图标即可全屏体验</span></div>'+
+        '<div class="pwa-step"><span class="pwa-step-num">1</span><span>Tap the <strong>Share</strong> button <span class="pwa-inline-ic">'+ic('share',14)+'</span> in Safari’s bottom toolbar.</span></div>'+
+        '<div class="pwa-step"><span class="pwa-step-num">2</span><span>Scroll down and select <strong>“Add to Home Screen”</strong>.</span></div>'+
+        '<div class="pwa-step"><span class="pwa-step-num">3</span><span>Launch <strong>FindBack</strong> from your Home Screen for full-screen mode.</span></div>'+
       '</div>'+
       '<div class="pwa-actions">'+
-        '<button class="btn btn-primary" data-action="pwa-dismiss">我知道了，去添加</button>'+
+        '<button class="btn btn-primary" data-action="pwa-dismiss">Got it</button>'+
       '</div>'
     : '<div class="pwa-steps">'+
-        '<div class="pwa-step"><span class="pwa-step-num">1</span><span>建议<strong>添加到主屏幕</strong>，或直接开启<strong>全屏模式</strong>隐藏浏览器地址栏。</span></div>'+
-        (!deferredInstallPrompt ? '<div class="pwa-step"><span class="pwa-step-num">2</span><span>也可点击浏览器右上角 <strong>⋮</strong> 菜单，选择 <strong>添加到主屏幕</strong>。</span></div>' : '')+
+        '<div class="pwa-step"><span class="pwa-step-num">1</span><span><strong>Add to Home Screen</strong> or enter <strong>Fullscreen</strong> to hide the browser bar.</span></div>'+
+        (!deferredInstallPrompt ? '<div class="pwa-step"><span class="pwa-step-num">2</span><span>You can also tap the browser menu (<strong>⋮</strong>) and choose <strong>Add to Home screen</strong>.</span></div>' : '')+
       '</div>'+
       '<div class="pwa-actions">'+
-        (deferredInstallPrompt ? '<button class="btn btn-primary" data-action="pwa-install">'+ic('phone',18)+' 添加到主屏幕 (App 模式)</button>' : '')+
-        (canFullscreen() ? '<button class="btn '+(deferredInstallPrompt?'btn-secondary':'btn-primary')+'" data-action="pwa-fullscreen">'+ic('expand',18)+' 立即全屏查看</button>' : '')+
-        '<button class="pwa-skip" data-action="pwa-dismiss">暂时在浏览器中查看</button>'+
+        (deferredInstallPrompt ? '<button class="btn btn-primary" data-action="pwa-install">'+ic('phone',18)+' Add to Home Screen</button>' : '')+
+        (canFullscreen() ? '<button class="btn '+(deferredInstallPrompt?'btn-secondary':'btn-primary')+'" data-action="pwa-fullscreen">'+ic('expand',18)+' Enter Fullscreen</button>' : '')+
+        '<button class="pwa-skip" data-action="pwa-dismiss">Continue in browser</button>'+
       '</div>';
   return '<div class="backdrop" data-action="pwa-dismiss"></div>'+
     '<div class="sheet pwa-sheet" role="dialog" aria-modal="true" aria-labelledby="pwa-h">'+
       '<div class="pwa-hero">'+
         '<img src="./icon-192.png" alt="UM FindBack App Icon">'+
-        '<h2 id="pwa-h">全屏体验 UM FindBack</h2>'+
-        '<p>为获得最接近原生手机 App 的视觉效果，请开启全屏或添加到手机主屏幕。</p>'+
+        '<h2 id="pwa-h">Use UM FindBack Fullscreen</h2>'+
+        '<p>Add FindBack to your Home Screen or switch to fullscreen for a clean native app experience.</p>'+
       '</div>'+
       body+
     '</div>';
@@ -1975,10 +1982,10 @@ const A = {
       deferredInstallPrompt.prompt();
       const res = await deferredInstallPrompt.userChoice.catch(() => null);
       deferredInstallPrompt = null;
-      if(res && res.outcome === 'accepted'){ ui.pwaPrompt = false; toast('已添加到主屏幕'); }
+      if(res && res.outcome === 'accepted'){ ui.pwaPrompt = false; toast('Added to Home Screen'); }
       renderOv();
     } else {
-      toast('请使用浏览器菜单中的「添加到主屏幕」');
+      toast('Use your browser menu to choose “Add to Home Screen”.');
     }
   },
   'pwa-fullscreen': async () => {
@@ -1990,7 +1997,7 @@ const A = {
       try { sessionStorage.setItem('findback-pwa-dismissed', '1'); } catch(e){}
       renderOv();
     } catch(e) {
-      toast('当前浏览器不支持网页全屏，请使用「添加到主屏幕」');
+      toast('Fullscreen is unavailable here — try “Add to Home Screen” instead.');
     }
   },
   'notif-toggle': () => { ui.notifOpen = !ui.notifOpen; ui.roleMenu = false; ui.plusMenu = false; render(); },
@@ -2534,10 +2541,14 @@ document.addEventListener('submit', async e => {
     } catch (err) { toast('AI search failed: ' + err.message); }
   }
 });
+function syncStandaloneClass(){
+  document.documentElement.classList.toggle('is-standalone', isStandaloneMode());
+}
+syncStandaloneClass();
 window.addEventListener('hashchange', () => { ui.navDepth++; ui.menu = null; ui.roleMenu = false; ui.notifOpen = false; ui.sidebarOpen = false; ui.plusMenu = false; ui.chat = null; ui.panel = null; ui.proposing = null; ui.codeError = null; ui.thanksOwn = false; render(true); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; if(ui.pwaPrompt) renderOv(); });
-window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; ui.pwaPrompt = false; render(); });
-document.addEventListener('fullscreenchange', () => { if(document.fullscreenElement){ ui.pwaPrompt = false; } render(); });
+window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; ui.pwaPrompt = false; syncStandaloneClass(); render(); });
+document.addEventListener('fullscreenchange', () => { if(document.fullscreenElement){ ui.pwaPrompt = false; } syncStandaloneClass(); render(); });
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
